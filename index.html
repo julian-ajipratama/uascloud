@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Plus - Klinik Kesehatan & Layanan Medis Terpercaya</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* Warna Dominan: Biru & Hijau */
+            --primary-blue: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-green: #10b981;
+            --accent-green: #d1fae5;
+            
+            /* Warna Netral */
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            
+            /* UI Elements */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            color: var(--primary-green);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-gray);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-blue);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .hero-text p {
+            font-size: 1.125rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Decorative Elements */
+        .blob {
+            position: absolute;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .blob-1 { width: 300px; height: 300px; top: -50px; right: -50px; }
+        .blob-2 { width: 150px; height: 150px; bottom: 20px; left: 20px; }
+
+        /* --- FEATURES / ABOUT --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-green);
+            color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* --- LAYANAN (SERVICES) --- */
+        .services {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-blue);
+            transform: scaleX(0);
+            transition: 0.3s;
+            transform-origin: left;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+
+        /* --- DOKTER (DOCTORS) --- */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .doctor-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            background-color: #e2e8f0;
+        }
+
+        .doctor-info {
+            padding: 20px;
+        }
+
+        .doctor-info h3 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+        }
+
+        .doctor-specialty {
+            color: var(--primary-green);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .doctor-schedule {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            padding: 8px;
+            background: #f1f5f9;
+            border-radius: 6px;
+        }
+
+        /* --- ARTIKEL & EDUKASI --- */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-thumb {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .blog-meta {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .blog-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .read-more {
+            margin-top: auto;
+            color: var(--primary-blue);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- PENDAFTARAN (FORM) --- */
+        .appointment-section {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .form-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            color: var(--text-dark);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+
+        /* --- FAQ --- */
+        .faq-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 20px;
+        }
+
+        .faq-item.active .faq-answer {
+            padding-bottom: 20px;
+            max-height: 200px; /* Arbitrary height for animation */
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: #94a3b8;
+            padding-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary-green);
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1001;
+            bottom: 30px;
+            right: 30px;
+            font-size: 1rem;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(100px);
+            transition: transform 0.3s, visibility 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 992px) {
+            .hero-text h1 { font-size: 2.8rem; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 30px;
+                box-shadow: var(--shadow-md);
+                transition: 0.3s;
+                text-align: center;
+            }
+
+            .nav-links.active { left: 0; }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-buttons { justify-content: center; }
+
+            .hero-image { order: -1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-heart-pulse"></i> MediCare<span style="color:var(--primary-green)">Plus</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#beranda" class="active">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Kami</a></li>
+                    <li><a href="#layanan">Layanan</a></li>
+                    <li><a href="#dokter">Dokter</a></li>
+                    <li><a href="#artikel">Edukasi</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                    <li><a href="#pendaftaran" class="btn btn-primary" style="color:white; padding: 8px 20px;">Daftar Online</a></li>
+                </ul>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Kesehatan Anda, Prioritas Utama Kami</h1>
+                    <p>MediCare Plus menyediakan layanan kesehatan modern dengan standar profesional. Kami berkomitmen memberikan perawatan terbaik, ramah, dan terpercaya untuk seluruh keluarga Anda.</p>
+                    <div class="hero-buttons">
+                        <a href="#pendaftaran" class="btn btn-primary">Buat Janji Temu</a>
+                        <a href="#layanan" class="btn btn-outline">Lihat Layanan</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Placeholder image for medical context -->
+                    <img src="https://picsum.photos/seed/doctor_care/600/400" alt="Dokter merawat pasien">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami / Features -->
+    <section class="section-padding" id="tentang">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Memilih Kami?</h2>
+                <p>Kami menggabungkan teknologi medis terkini dengan sentuhan kemanusiaan untuk pemulihan yang lebih cepat.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>Dokter Berpengalaman</h3>
+                    <p>Tim medis kami terdiri dari spesialis yang tersertifikasi dan berpengalaman puluhan tahun.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Layanan 24/7</h3>
+                    <p>Unit gawat darurat dan konsultasi online kami selalu siap sedia kapanpun Anda butuhkan.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>Fasilitas Modern</h3>
+                    <p>Peralatan medis canggih untuk diagnosis yang akurat dan perawatan yang efektif.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Ramah Pasien</h3>
+                    <p>Lingkungan yang nyaman dan pelayanan yang hangat untuk mengurangi kecemasan pasien.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan Kami -->
+    <section class="section-padding services" id="layanan">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Medis Kami</h2>
+                <p>Solusi kesehatan komprehensif untuk segala kebutuhan medis Anda dan keluarga.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-stethoscope"></i>
+                    <h3>Pemeriksaan Umum</h3>
+                    <p>Pengecekan kesehatan rutin untuk deteksi dini dan pencegahan penyakit.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>Kardiologi</h3>
+                    <p>Diagnosis dan pengobatan khusus untuk kesehatan jantung dan pembuluh darah.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tooth"></i>
+                    <h3>Poli Gigi</h3>
+                    <p>Perawatan kesehatan gigi dan mulut mulai dari pembersihan hingga bedah mulut.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-baby"></i>
+                    <h3>Pediatri</h3>
+                    <p>Layanan kesehatan khusus bayi dan anak dengan pendekatan yang lembut.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Neurologi</h3>
+                    <p>Penanganan gangguan pada sistem saraf otak dan sumsum tulang belakang.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Mata (Oftalmologi)</i>
+                    <p>Perawatan mata menyeluruh untuk menjaga penglihatan Anda tetap jernih.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profil Dokter -->
+    <section class="section-padding" id="dokter">
+        <div class="container">
+            <div class="section-title">
+                <h2>Temui Dokter Kami</h2>
+                <p>Para ahli medis siap membantu Anda dengan sepenuh hati.</p>
+            </div>
+            <div class="doctors-grid">
+                <!-- Dokter 1 -->
+                <div class="doctor-card">
+                    <img src="https://picsum.photos/seed/doc1/400/300" alt="Dr. Andi Wijaya" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dr. Andi Wijaya, Sp.PD</h3>
+                        <span class="doctor-specialty">Spesialis Penyakit Dalam</span>
+                        <div class="doctor-schedule">
+                            <i class="far fa-calendar-alt"></i> Sen - Jum: 09:00 - 14:00
+                        </div>
+                        <button class="btn btn-outline" style="font-size:0.8rem; padding: 8px 16px;" onclick="scrollToForm('Dr. Andi Wijaya')">Buat Janji</button>
+                    </div>
+                </div>
+                <!-- Dokter 2 -->
+                <div class="doctor-card">
+                    <img src="https://picsum.photos/seed/doc2/400/300" alt="Dr. Siti Aminah" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dr. Siti Aminah, Sp.A</h3>
+                        <span class="doctor-specialty">Spesialis Anak</span>
+                        <div class="doctor-schedule">
+                            <i class="far fa-calendar-alt"></i> Sen - Rab: 16:00 - 20:00
+                        </div>
+                        <button class="btn btn-outline" style="font-size:0.8rem; padding: 8px 16px;" onclick="scrollToForm('Dr. Siti Aminah')">Buat Janji</button>
+                    </div>
+                </div>
+                <!-- Dokter 3 -->
+                <div class="doctor-card">
+                    <img src="https://picsum.photos/seed/doc3/400/300" alt="Dr. Budi Santoso" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>Dr. Budi Santoso, Sp.JP</h3>
+                        <span class="doctor-specialty">Spesialis Jantung</span>
+                        <div class="doctor-schedule">
+                            <i class="far fa-calendar-alt"></i> Sel - Kam: 10:00 - 15:00
+                        </div>
+                        <button class="btn btn-outline" style="font-size:0.8rem; padding: 8px 16px;" onclick="scrollToForm('Dr. Budi Santoso')">Buat Janji</button>
+                    </div>
+                </div>
+                <!-- Dokter 4 -->
+                <div class="doctor-card">
+                    <img src="https://picsum.photos/seed/doc4/400/300" alt="Dr. Lina Kartika" class="doctor-img">
+                    <div class="doctor-info">
+                        <h3>drg. Lina Kartika</h3>
+                        <span class="doctor-specialty">Dokter Gigi</span>
+                        <div class="doctor-schedule">
+                            <i class="far fa-calendar-alt"></i> Jum - Sab: 08:00 - 12:00
+                        </div>
+                        <button class="btn btn-outline" style="font-size:0.8rem; padding: 8px 16px;" onclick="scrollToForm('drg. Lina Kartika')">Buat Janji</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendaftaran Online -->
+    <section class="section-padding appointment-section" id="pendaftaran">
+        <div class="container">
+            <div class="section-title" style="color:white;">
+                <h2 style="color:white;">Pendaftaran Online</h2>
+                <p style="color: #e2e8f0;">Isi formulir di bawah ini untuk menjadwalkan kunjungan Anda. Kami akan menghubungi Anda untuk konfirmasi.</p>
+            </div>
+            
+            <div class="form-container">
+                <form id="appointmentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" class="form-control" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">No. Telepon / WhatsApp</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="08xxxxxxxxxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Tanggal Rencana Berkunjung</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor">Pilih Dokter / Poli</label>
+                            <select id="doctor" class="form-control">
+                                <option value="Umum">Poli Umum</option>
+                                <option value="Dr. Andi Wijaya">Dr. Andi Wijaya (Penyakit Dalam)</option>
+                                <option value="Dr. Siti Aminah">Dr. Siti Aminah (Anak)</option>
+                                <option value="Dr. Budi Santoso">Dr. Budi Santoso (Jantung)</option>
+                                <option value="drg. Lina Kartika">drg. Lina Kartika (Gigi)</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">Keluhan / Catatan Tambahan</label>
+                            <textarea id="message" rows="4" class="form-control" placeholder="Jelaskan keluhan singkat Anda..."></textarea>
+                        </div>
+                        <div class="form-group full-width text-center">
+                            <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 300px;">Kirim Pendaftaran</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artikel Kesehatan & FAQ -->
+    <section class="section-padding" id="artikel">
+        <div class="container">
+            <div class="section-title">
+                <h2>Edukasi & Artikel Kesehatan</h2>
+                <p>Informasi terpercaya untuk menjaga gaya hidup sehat Anda.</p>
+            </div>
+
+            <div class="blog-grid" style="margin-bottom: 60px;">
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/fruit/400/250" alt="Makanan Sehat" class="blog-thumb">
+                    <div class="blog-content">
+                        <div class="blog-meta"><i class="far fa-clock"></i> 12 Mei 2023</div>
+                        <h3>5 Superfood untuk Menjaga Imunitas Tubuh</h3>
+                        <p style="font-size: 0.95rem; color: #64748b;">Temukan jenis makanan yang kaya antioksidan dan baik untuk kesehatan jangka panjang.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/run/400/250" alt="Olahraga Pagi" class="blog-thumb">
+                    <div class="blog-content">
+                        <div class="blog-meta"><i class="far fa-clock"></i> 10 Mei 2023</div>
+                        <h3>Pentingnya Olahraga Rutin 30 Menit Sehari</h3>
+                        <p style="font-size: 0.95rem; color: #64748b;">Penelitian menunjukkan olahraga ringan secara rutin dapat mengurangi risiko penyakit kronis.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/water/400/250" alt="Minum Air" class="blog-thumb">
+                    <div class="blog-content">
+                        <div class="blog-meta"><i class="far fa-clock"></i> 05 Mei 2023</div>
+                        <h3>Manfaat Hidrasi untuk Kesehatan Kulit</h3>
+                        <p style="font-size: 0.95rem; color: #64748b;">Cukup minum air putih tidak hanya untuk kesehatan organ dalam, tapi juga kecantikan.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- FAQ Section -->
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h3 class="text-center" style="margin-bottom: 30px;">Pertanyaan Umum (FAQ)</h3>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Apakah perlu reservasi sebelum datang?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ya, sangat disarankan. Dengan reservasi online, Anda dapat memilih jadwal dokter dan menghindari antrean panjang.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Apa saja metode pembayaran yang tersedia?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Kami menerima pembayaran tunai, transfer bank, kartu debit/kredit, serta asuransi kesehatan dari berbagai mitra.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Apakah klinik menyediakan layanan darurat 24 jam?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Untuk saat ini, layanan IGD 24 jam tersedia di cabang utama kami. Untuk klinik cabang, jam operasional sampai pukul 22.00.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px; color: white;">
+                        <i class="fas fa-heart-pulse" style="color: var(--primary-green);"></i> MediCare<span style="color:var(--primary-green)">Plus</span>
+                    </div>
+                    <p>Klinik kesehatan modern dengan layanan prima dan terpercaya. Kesehatan keluarga adalah prioritas kami.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Tautan Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#tentang">Tentang Kami</a></li>
+                        <li><a href="#dokter">Jadwal Dokter</a></li>
+                        <li><a href="#artikel">Artikel Kesehatan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Medical Checkup</a></li>
+                        <li><a href="#">Konsultasi Gizi</a></li>
+                        <li><a href="#">Vaksinasi</a></li>
+                        <li><a href="#">Laboratorium</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Hubungi Kami</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Sehat Makmur No. 123, Jakarta</li>
+                        <li><i class="fas fa-phone"></i> (021) 555-0199</li>
+                        <li><i class="fas fa-envelope"></i> info@medicareplus.id</li>
+                    </ul>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MediCare Plus. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast">Pendaftaran berhasil dikirim! Kami akan menghubungi Anda segera.</div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Change icon
+            const icon = mobileToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // 2. Scroll to Form with Doctor Selection
+        function scrollToForm(doctorName) {
+            const formSection = document.getElementById('pendaftaran');
+            const doctorSelect = document.getElementById('doctor');
+            
+            // Set the select value
+            doctorSelect.value = doctorName;
+            
+            // Scroll smoothly
+            formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. Form Submission Handling (Simulation)
+        const form = document.getElementById('appointmentForm');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show Toast Notification
+            toast.className = "show";
+            
+            // Clear form
+            form.reset();
+
+            // Hide toast after 3 seconds
+            setTimeout(() => { 
+                toast.className = toast.className.replace("show", ""); 
+            }, 3000);
+        });
+
+        // 4. FAQ Accordion Logic
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                
+                // Close other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // 5. Sticky Header Shadow on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 0) {
+                header.style.boxShadow = "0 4px 6px -1px rgba(0,0,0,0.1)";
+            } else {
+                header.style.boxShadow = "0 1px 3px rgba(0,0,0,0.1)";
+            }
+        });
+    </script>
+</body>
+</html>
